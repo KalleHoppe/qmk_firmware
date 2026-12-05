@@ -12,7 +12,16 @@
  * Feature disable options
  *  These options are also useful to firmware size reduction.
  */
-/* ws2812 RGB LED */
+/* Underglow LED order: the left half is wired inner -> outer, so reverse it
+ * (logical 0..19 -> physical 19..0). The right half is already inner -> outer,
+ * so animations now run outer-left -> outer-right across the whole keyboard. */
+#ifdef RGBLIGHT_ENABLE
+#    define RGBLIGHT_LED_MAP { \
+        19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, \
+        20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39 \
+    }
+#endif
+
 
 #ifdef RGB_MATRIX_ENABLE
 #    define RGBLED_NUM     40 // Number of LEDs
